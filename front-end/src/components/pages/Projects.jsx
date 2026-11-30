@@ -17,7 +17,9 @@ export const Projects = () => {
         <LinkButton to="/newproject" text="Criar Projeto" />
         <a href="#">Novo Projeto</a>
       </div>
+      
       {message && <Message type="success" msg={message} />}
+      
       <Container customClass="start">
         <p>Projetos...</p>
       </Container>
