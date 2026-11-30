@@ -4,7 +4,7 @@ import styles from "./Footer.module.scss";
 export const Footer = () => {
   return (
     <footer className={styles.footer}>
-      <ul className={styles.social_list}>
+      <ul className={styles.socialList}>
         <li>
           <FaFacebook />
         </li>
@@ -16,7 +16,7 @@ export const Footer = () => {
         </li>
       </ul>
 
-      <p className={styles.copy_right}>
+      <p className={styles.copyRight}>
         <span>Costs</span> &copy; 2026
       </p>
     </footer>

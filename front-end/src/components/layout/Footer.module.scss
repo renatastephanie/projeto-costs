@@ -9,13 +9,10 @@ $accent-color: #ffbb33;
   text-align: center;
 }
 
-.social_list {
-  display: flex;
+.socialList {
+   display: flex;
   justify-content: center;
   list-style-type: none;
-}
-
-.social_list {
   li {
     margin: 0 1em;
     &:hover {
@@ -29,7 +26,7 @@ $accent-color: #ffbb33;
   }
 }
 
-.copy_right {
+.copyRight {
   margin-top: 2em;
   span {
     font-weight: bold;
