@@ -1,21 +1,69 @@
 {
-  "projects":[],
-  "categories":[
+  "projects": [
     {
-      "id": 1,
+      "name": "teste",
+      "cost": 0,
+      "services": [],
+      "id": "sqO9t9SvbiQ"
+    },
+    {
+      "name": "teste",
+      "cost": 0,
+      "services": [],
+      "budget": "123",
+      "id": "q8E8xvI5eiE"
+    },
+    {
+      "name": "teste projeto",
+      "budget": "5000",
+      "category": {
+        "id": "2",
+        "name": "Desenvolvimento"
+      },
+      "cost": 0,
+      "services": [],
+      "id": "LlenS2YBi9w"
+    },
+    {
+      "name": "teste",
+      "budget": "5000",
+      "category": {
+        "id": "2",
+        "name": "Desenvolvimento"
+      },
+      "cost": 0,
+      "services": [],
+      "id": "wlNglDtPLFc"
+    },
+    {
+      "category": {
+        "id": "2",
+        "name": "Desenvolvimento"
+      },
+      "name": "teste",
+      "budget": "4000",
+      "cost": 0,
+      "services": [],
+      "id": "ltsmCMLzpEg"
+    }
+  ],
+  "categories": [
+    {
+      "id": "1",
       "name": "Infra"
     },
     {
-      "id": 2,
+      "id": "2",
       "name": "Desenvolvimento"
     },
     {
-      "id": 3,
+      "id": "3",
       "name": "Design"
     },
     {
-      "id": 4,
+      "id": "4",
       "name": "Planejamento"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
