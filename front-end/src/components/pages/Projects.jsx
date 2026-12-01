@@ -11,6 +11,7 @@ import styles from "./Projects.module.scss";
 export const Projects = () => {
   const [projects, setProjects] = useState([]);
   const [removeLoading, setRemoveLoading] = useState(false);
+  const [projectMessage, setProjectMessage] = useState("");
 
   const location = useLocation();
   let message = "";
@@ -36,15 +37,30 @@ export const Projects = () => {
     }, 300);
   }, []);
 
+  const removeProject = (id) => {
+    fetch(`http://localhost:5000/projects/${id}`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "aplication/json",
+      },
+    })
+      .then((resp) => resp.json())
+      .then(() => {
+        setProjects(projects.filter((project) => project.id !== id));
+        setProjectMessage('Projeto removido com sucesso!')
+      })
+      .catch((err) => console.log(err));
+  };
+
   return (
     <div className={styles.projectContainer}>
       <div className={styles.titleContainer}>
         <h1>Meus projetos</h1>
         <LinkButton to="/newproject" text="Criar Projeto" />
-        <a href="#">Novo Projeto</a>
       </div>
 
       {message && <Message type="success" msg={message} />}
+      {projectMessage && <Message type="success" msg={projectMessage} />}
 
       <Container customClass="start">
         {projects.length > 0 &&
@@ -55,11 +71,12 @@ export const Projects = () => {
               budget={project.budget}
               category={project.category?.name}
               key={project.id}
+              handleRemove={removeProject}
             />
           ))}
 
         {!removeLoading && <Loading />}
-        {removeLoading && projects.length === 0(
+        {removeLoading && projects.length === 0 && (
           <p>Não há projetos cadastrados</p>
         )}
       </Container>
