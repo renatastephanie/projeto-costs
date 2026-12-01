@@ -1,7 +1,7 @@
 import styles from '../project/ProjectCard.module.scss'
 import {BsPencil, BsFillTrashFill} from 'react-icons/bs'
 
-export const ProjectCard = (id, name, budget, category, handleRemove) => {
+export const ProjectCard = ({id, name, budget, category, handleRemove}) => {
   return (
     <div className={styles.projectCard}>
       <h4>{name}</h4>
