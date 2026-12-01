@@ -1,3 +1,4 @@
+import{Link} from 'react-router-dom'
 import styles from '../project/ProjectCard.module.scss'
 import {BsPencil, BsFillTrashFill} from 'react-icons/bs'
 
@@ -10,12 +11,19 @@ export const ProjectCard = ({id, name, budget, category, handleRemove}) => {
       </p>
 
       <p className={styles.categoryText}>
-        <span className={`${styles[category?.toLowerCase()]}`}></span> {category}
+        <span className={`${styles[category?.toLowerCase()]}`}></span>{" "}
+        {category}
       </p>
 
-      <div>
-        <p>Editar</p>
-        <p>Remover</p>
+      <div className={styles.projectCardActions}>
+        
+        <Link to='/'>
+          <BsPencil/> Editar
+        </Link>
+
+        <button>
+          <BsFillTrashFill/> Excluir
+        </button>
       </div>
     </div>
   );
