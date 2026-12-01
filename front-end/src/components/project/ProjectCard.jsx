@@ -2,7 +2,12 @@ import{Link} from 'react-router-dom'
 import styles from '../project/ProjectCard.module.scss'
 import {BsPencil, BsFillTrashFill} from 'react-icons/bs'
 
-export const ProjectCard = ({id, name, budget, category, handleRemove}) => {
+export const ProjectCard = ({ id, name, budget, category, handleRemove }) => {
+  
+  const remove = (e) => {
+    e.preventDefault()
+    handleRemove(id)
+  }
   return (
     <div className={styles.projectCard}>
       <h4>{name}</h4>
@@ -21,7 +26,7 @@ export const ProjectCard = ({id, name, budget, category, handleRemove}) => {
           <BsPencil/> Editar
         </Link>
 
-        <button>
+        <button onClick={remove}>
           <BsFillTrashFill/> Excluir
         </button>
       </div>
