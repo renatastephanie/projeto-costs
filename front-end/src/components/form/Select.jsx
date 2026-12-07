@@ -1,4 +1,4 @@
-import styles from "./Input.module.scss";
+import styles from "./Select.module.scss";
 
 export const Select = ({ text, name, options, handleOnChange, value }) => {
   return (
