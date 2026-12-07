@@ -4,13 +4,14 @@ import { useState, useEffect } from "react";
 import { Loading } from "../layout/Loading";
 import { ProjectForm } from "../project/ProjectForm";
 import { Container } from "../layout/Container";
-import {Message} from '../layout/Message'
+import { Message } from "../layout/Message";
 
 export const Project = () => {
   const { id } = useParams();
   const [project, setProject] = useState([]);
   const [showProjectForm, setShowProjectForm] = useState(false);
-  const [message, setMessage] = useState('');
+  const [showServiceForm, setShowServiceForm] = useState(false);
+  const [message, setMessage] = useState("");
   const [type, setType] = useState();
 
   useEffect(() => {
@@ -23,20 +24,20 @@ export const Project = () => {
       })
         .then((resp) => resp.json())
         .then((data) => {
-          setProject(data)
+          setProject(data);
         })
         .catch((err) => console.log(err));
     }, 300);
   }, [id]);
 
   const editPost = (project) => {
-    setMessage('')
+    setMessage("");
     // budget validation
 
     if (project.budget < project.cost) {
-      setMessage('O orçamento não pode ser maior que o custo do projeto!')
-      setType('error')
-      return false
+      setMessage("O orçamento não pode ser maior que o custo do projeto!");
+      setType("error");
+      return false;
     }
 
     fetch(`http://localhost:5000/projects/${project.id}`, {
@@ -51,7 +52,7 @@ export const Project = () => {
         setProject(data);
         setShowProjectForm(false);
         setMessage("Projeto atualizado!");
-        setType('success')
+        setType("success");
         // mensagem
       })
       .catch((err) => console.log(err));
@@ -60,6 +61,10 @@ export const Project = () => {
   const toggleProjectForm = () => {
     setShowProjectForm(!showProjectForm);
     setMessage("");
+  };
+
+  const toggleServiceForm = () => {
+    setShowServiceForm(!showServiceForm);
   };
 
   return (
@@ -95,6 +100,19 @@ export const Project = () => {
                 </div>
               )}
             </div>
+            <div className={styles.serviceFormContainer}>
+              <h2>Adicione um serviço:</h2>
+              <button className={styles.btn} onClick={toggleServiceForm}>
+                {!showServiceForm ? "Adicionar Serviço" : "Fechar"}
+              </button>
+              <div className={styles.projectInfo}>
+                {showServiceForm && <div>Formulário do Serviço</div>}
+              </div>
+            </div>
+            <h2>Serviços</h2>
+            <Container customClass="start">
+              <p>Itens de Serviço</p>
+            </Container>
           </Container>
         </div>
       ) : (
