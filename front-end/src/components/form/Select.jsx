@@ -3,7 +3,7 @@ import styles from "./Input.module.scss";
 export const Select = ({ text, name, options, handleOnChange, value }) => {
   return (
     <>
-      <div className={styles.form_control}>
+      <div className={styles.formControl}>
         <label htmlFor={name}>{text}:</label>
         <select name={name} id={name} onChange={handleOnChange} value={value || ''}>
           <option>Selecione uma opção</option>
