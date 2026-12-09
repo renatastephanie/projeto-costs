@@ -6,11 +6,14 @@ import { SubmitButton } from "../form/SubmitButton";
 export const ServiceForm = ({ handleSubmit, btnText, projectData }) => {
   const [service, setService] = useState({});
   
-  const submit = (e) => {
-    e.preventDefault()
-    projectData.services.push(service)
-    handleSubmit(projectData)
-  };
+    const submit = (e) => {
+      e.preventDefault();
+      projectData.services.push({ ...service });
+      handleSubmit(projectData);
+      setService({});
+    };
+
+
 
   const handleChange = (e) => {
     setService({ ...service, [e.target.name]: e.target.value });
