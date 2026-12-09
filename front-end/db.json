@@ -7,8 +7,33 @@
         "id": "3",
         "name": "Design"
       },
-      "cost": 0,
-      "services": [],
+      "cost": 2000,
+      "services": [
+        {
+          "name": "Contratar Dev PHP",
+          "cost": "500",
+          "description": "Vai criar a função de envio de e-mails",
+          "id": "bde2f92d-c377-421e-b99e-e3003b97a7c5"
+        },
+        {
+          "name": "Contratar dev backend",
+          "cost": "500",
+          "description": "Fazer conexão com banco de dados ",
+          "id": "fa06c614-f7a6-45c2-b194-ba1a41e14cb3"
+        },
+        {
+          "name": "Contratar UX/UI",
+          "cost": "500",
+          "description": "Fazer o design de interação do usuário ",
+          "id": "981d3670-fe20-4ef3-97b2-65ea73b6f927"
+        },
+        {
+          "name": "Contratar UX/UI",
+          "cost": "500",
+          "description": "Fazer o design de interação do usuário ",
+          "id": "aa7bd781-a119-44c1-89a3-852ef0030781"
+        }
+      ],
       "id": "wlNglDtPLFc"
     },
     {
